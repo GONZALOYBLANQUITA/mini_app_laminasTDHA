@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini App – 9 Técnicas para Padres TDAH</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-page: #fdf7f0;
+      --bg-card: #ffffff;
+      --accent: #e78942;
+      --accent-soft: #ffe1c4;
+      --accent-soft-2: #ffeede;
+      --text-main: #3c3027;
+      --text-soft: #746257;
+      --border: #f0e0d2;
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.06);
+      --radius-lg: 18px;
+      --radius-full: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 860px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      padding: 18px 14px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    @media (min-width: 720px) {
+      .app {
+        padding: 22px 26px 24px;
+      }
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft-2);
+      color: var(--accent);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      align-self: flex-start;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #392922;
+    }
+
+    @media (min-width: 720px) {
+      .title {
+        font-size: 1.6rem;
+      }
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .tagline {
+      margin-top: 2px;
+      font-size: 0.86rem;
+      color: #6a4d3d;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #fff0df, #ffe4c7);
+    }
+
+    /* Barra de progreso */
+    .progress {
+      margin: 10px 0 6px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .progress-bar {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #f1e3d7;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #f4a261, #e76f51);
+      transition: width 0.25s ease-out;
+    }
+
+    /* Slides */
+    .slides-container {
+      margin-top: 4px;
+      min-height: 330px;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Banner con imágenes integradas */
+    .card-banner {
+      display: block;
+      height: 150px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .card-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.05),
+        rgba(253, 247, 240, 0.85)
+      );
+    }
+
+    .card-body {
+      padding: 14px 14px 14px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #fffbf7;
+    }
+
+    @media (min-width: 720px) {
+      .card-body {
+        padding: 16px 18px 16px;
+      }
+    }
+
+    .tag-number {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #3d261b;
+      margin-top: 2px;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .section-title {
+      font-weight: 600;
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #5b3a29;
+    }
+
+    ul.list {
+      margin-left: 18px;
+      margin-top: 2px;
+    }
+
+    ul.list li {
+      margin-bottom: 4px;
+    }
+
+    .note {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .pill-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: #6a442a;
+      margin-top: 4px;
+    }
+
+    /* Controles inferiores */
+    .bottom-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+      gap: 6px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .btn-nav {
+      flex: 1;
+      border-radius: var(--radius-full);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: #f7ece3;
+      color: #6b4a33;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #f4a261, #e76f51);
+      color: #fffaf4;
+      box-shadow: 0 4px 10px rgba(231, 111, 81, 0.5);
+    }
+
+    .btn-nav:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid rgba(137, 103, 77, 0.4);
+      background: #fdf3e7;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease, border 0.2s ease;
+    }
+
+    .dot.active {
+      background: #f4a261;
+      border-color: #f4a261;
+      transform: scale(1.15);
+    }
+
+    footer {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #f0e0d2;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    footer strong {
+      color: #5b3a29;
+    }
+
+    .credits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .credits span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ===== BANNERS POR TÉCNICA (IMÁGENES) ===== */
+    .slide[data-index="1"] .card-banner {
+      background-image: url("img/tdah_tecnica1_regla_oro.png");
+    }
+
+    .slide[data-index="2"] .card-banner {
+      background-image: url("img/tdah_tecnica2_mensaje_3_pasos.png");
+    }
+
+    .slide[data-index="3"] .card-banner {
+      background-image: url("img/tdah_tecnica3_te_sorprendi_positivo.png");
+    }
+
+    .slide[data-index="4"] .card-banner {
+      background-image: url("img/tdah_tecnica4_rueda_opciones.png");
+    }
+
+    .slide[data-index="5"] .card-banner {
+      background-image: url("img/tdah_tecnica5_regulacion_60s.png");
+    }
+
+    .slide[data-index="6"] .card-banner {
+      background-image: url("img/tdah_tecnica6_tareas_sin_llanto.png");
+    }
+
+    .slide[data-index="7"] .card-banner {
+      background-image: url("img/tdah_tecnica7_economia_fichas.png");
+    }
+
+    .slide[data-index="8"] .card-banner {
+      background-image: url("img/tdah_tecnica8_lugares_publicos.png");
+    }
+
+    .slide[data-index="9"] .card-banner {
+      background-image: url("img/tdah_tecnica9_lugar_calma.png");
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Mini app · Padres &amp; TDAH
+      </div>
+      <div class="title">9 técnicas esenciales para el día a día</div>
+      <p class="subtitle">
+        Guía breve y accionable para madres y padres de niños con TDAH. Diseñada para leerse
+        en el celular, una técnica por vez.
+      </p>
+      <div class="tagline">
+        “No buscamos perfección, buscamos dirección: pequeños cambios consistentes que ayudan al
+        cerebro de tu hijo a organizarse mejor.”
+      </div>
+    </header>
+
+    <!-- Progreso -->
+    <div class="progress">
+      <div class="progress-top">
+        <span>Técnica <strong id="currentLabel">1</strong> de <strong>9</strong></span>
+        <span style="font-size:0.78rem;">Desliza o usa los botones para avanzar</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Slides -->
+    <section class="slides-container" id="slidesContainer">
+      <!-- SLIDE 1 -->
+      <article class="slide active" data-index="1">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 1</span>
+            <h2 class="card-title">Regla de oro: anticípate, no reacciones</h2>
+            <p class="card-subtitle">
+              Los niños con TDAH funcionan mejor cuando saben qué va a pasar antes de que pase.
+            </p>
+
+            <p class="section-title">Cómo aplicarlo</p>
+            <ul class="list">
+              <li>Antes de una actividad, pausa un minuto y piensa qué esperas que suceda.</li>
+              <li>Cuéntale a tu hijo el plan: qué harán primero, qué vendrá después.</li>
+              <li>Advierte los puntos difíciles: “En la fila habrá que esperar un poco”.</li>
+            </ul>
+
+            <p class="section-title">Por qué ayuda</p>
+            <p class="note">
+              Disminuye impulsividad y berrinches porque el niño no tiene que adivinar el
+              siguiente paso; su mente se prepara.
+            </p>
+            <div class="pill-note">
+              <span>🕊️</span> Frase útil: <strong>“Primero hacemos…, después podemos…”</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 2 -->
+      <article class="slide" data-index="2">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 2</span>
+            <h2 class="card-title">El mensaje de 3 pasos</h2>
+            <p class="card-subtitle">
+              Para que realmente escuche y procese la instrucción.
+            </p>
+
+            <p class="section-title">Pasos</p>
+            <ul class="list">
+              <li><strong>1. Conexión:</strong> ponte a su altura, toca su hombro, nómbralo.<br>
+                  “Martín, mírame un segundo.”</li>
+              <li><strong>2. Instrucción concreta:</strong> una sola acción clara.  
+                  No: “Pórtate bien”.  
+                  Sí: “Guarda los bloques en la caja azul”.</li>
+              <li><strong>3. Confirmación:</strong> “¿Qué vas a hacer ahora?” y que lo repita.</li>
+            </ul>
+
+            <p class="section-title">Por qué ayuda</p>
+            <p class="note">
+              El cerebro del niño con TDAH se organiza mejor con mensajes breves,
+              concretos y acompañados de contacto visual.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 3 -->
+      <article class="slide" data-index="3">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 3</span>
+            <h2 class="card-title">“Te sorprendí positivo”</h2>
+            <p class="card-subtitle">
+              Más poderosa que repetir sermones: atrapar lo que sí está haciendo bien.
+            </p>
+
+            <p class="section-title">Cómo ponerla en práctica</p>
+            <ul class="list">
+              <li>En vez de corregir 20 veces lo negativo, espera 5 segundos.</li>
+              <li>Busca algo positivo, aunque sea pequeño.</li>
+              <li>Di en voz alta lo que ves:  
+                “Me encanta cómo estás sentado”,  
+                “Gracias por esperar tu turno”.</li>
+            </ul>
+
+            <p class="section-title">Truco extra</p>
+            <p class="note">
+              Úsala antes de que la conducta se descontrole. El elogio temprano cambia
+              el rumbo de la situación.
+            </p>
+            <div class="pill-note">
+              <span>⭐</span> Lo que se refuerza, se repite.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 4 -->
+      <article class="slide" data-index="4">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 4</span>
+            <h2 class="card-title">Rueda de opciones</h2>
+            <p class="card-subtitle">
+              Dos opciones válidas en lugar de una orden rígida.
+            </p>
+
+            <p class="section-title">Ejemplos</p>
+            <ul class="list">
+              <li>“¿Prefieres lavarte los dientes antes o después del pijama?”</li>
+              <li>“¿Quieres hacer la tarea en la mesa o en la alfombra?”</li>
+              <li>“¿Guardas los juguetes tú solo o lo hacemos juntos por 2 minutos?”</li>
+            </ul>
+
+            <p class="section-title">Por qué ayuda</p>
+            <p class="note">
+              El niño siente que tiene cierto control dentro de límites claros.  
+              Menos lucha de poder, más cooperación.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 5 -->
+      <article class="slide" data-index="5">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 5</span>
+            <h2 class="card-title">Regulación emocional en 60 segundos</h2>
+            <p class="card-subtitle">
+              Primero se regula el adulto, luego el niño.
+            </p>
+
+            <p class="section-title">Para el adulto · “Baja el volumen”</p>
+            <ul class="list">
+              <li>Baja el tono de voz y la velocidad al hablar.</li>
+              <li>Relaja hombros y postura corporal.</li>
+              <li>Di solo una frase: “Estoy aquí, respira conmigo”.</li>
+            </ul>
+
+            <p class="section-title">Para el niño · “Manos calientes”</p>
+            <ul class="list">
+              <li>Pídele que frote sus manos hasta sentir calor.</li>
+              <li>Que las coloque suavemente en su pecho.</li>
+              <li>Guíalo: “Empuja el enojo hacia afuera con cada soplo”.</li>
+            </ul>
+
+            <p class="note">
+              Son 60 segundos de pausa que previenen discusiones de 20 minutos.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 6 -->
+      <article class="slide" data-index="6">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 6</span>
+            <h2 class="card-title">Tareas sin llanto</h2>
+            <p class="card-subtitle">
+              Microtareas + microdescansos para que su atención no se “rompa”.
+            </p>
+
+            <p class="section-title">Cómo organizar</p>
+            <ul class="list">
+              <li>8 minutos de trabajo concentrado.</li>
+              <li>2 minutos de descanso físico.</li>
+              <li>Repetir máximo 4 ciclos por bloque de estudio.</li>
+            </ul>
+
+            <p class="section-title">Reglas del descanso</p>
+            <ul class="list">
+              <li>Debe ser movimiento: estirarse, caminar, saltitos suaves.</li>
+              <li>No usar pantallas ni comida como pausa habitual.</li>
+            </ul>
+
+            <p class="note">
+              Para el niño el tiempo se vive en bloques pequeños; así la tarea deja de
+              sentirse “interminable”.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 7 -->
+      <article class="slide" data-index="7">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 7</span>
+            <h2 class="card-title">Economía de fichas simple</h2>
+            <p class="card-subtitle">
+              Sistema de motivación, no de castigo.
+            </p>
+
+            <p class="section-title">Paso a paso</p>
+            <ul class="list">
+              <li>Elige solo 2 conductas a mejorar. Ejemplo:  
+                  – Hacer la tarea sin discutir.  
+                  – Bañarse cuando se le pide.</li>
+              <li>Cada vez que la cumple → 1 punto o sticker.</li>
+              <li>Al juntar 5 puntos, los canjea por un privilegio.</li>
+            </ul>
+
+            <p class="section-title">Clave</p>
+            <p class="note">
+              El premio es un privilegio (elegir juego, película, tiempo especial contigo),
+              no un objeto costoso.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 8 -->
+      <article class="slide" data-index="8">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 8</span>
+            <h2 class="card-title">Ensayo previo para lugares públicos</h2>
+            <p class="card-subtitle">
+              Practicar antes para que el niño sepa qué hacer cuando lleguen.
+            </p>
+
+            <p class="section-title">Antes de salir</p>
+            <ul class="list">
+              <li>Ensaya: “Vamos a practicar cómo nos comportamos en la fila”.</li>
+              <li>“Tú repites lo que vamos a hacer.”</li>
+              <li>Padre: “Manos quietas, un paso atrás, mirada al frente”.</li>
+            </ul>
+
+            <p class="section-title">Ya en el lugar</p>
+            <p class="note">
+              Usa la frase clave:  
+              <strong>“¿Cómo es la postura de la fila?”</strong>  
+              El niño recuerda automáticamente la práctica.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLIDE 9 -->
+      <article class="slide" data-index="9">
+        <div class="card">
+          <div class="card-banner"></div>
+          <div class="card-body">
+            <span class="tag-number">Técnica 9</span>
+            <h2 class="card-title">El lugar de la calma</h2>
+            <p class="card-subtitle">
+              Un espacio de regulación, no de castigo.
+            </p>
+
+            <p class="section-title">Elementos básicos</p>
+            <ul class="list">
+              <li>Pequeño rincón con libros, peluches y una manta suave.</li>
+              <li>Botella de la calma y tarjetas con emociones (si es posible).</li>
+            </ul>
+
+            <p class="section-title">Cómo presentarlo</p>
+            <p class="note">
+              “Veo que tu cuerpo necesita una pausa. Vamos a la zona de calma.”  
+              No es “rincón de pensar”; es un lugar seguro para aprender a bajar la intensidad.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Controles inferiores -->
+    <div class="bottom-controls">
+      <div class="nav-buttons">
+        <button class="btn-nav btn-secondary" id="prevBtn">
+          ◀ Anterior
+        </button>
+        <button class="btn-nav btn-primary" id="nextBtn">
+          Siguiente ▶
+        </button>
+      </div>
+      <div class="dots" id="dotsContainer">
+        <div class="dot active" data-target="1"></div>
+        <div class="dot" data-target="2"></div>
+        <div class="dot" data-target="3"></div>
+        <div class="dot" data-target="4"></div>
+        <div class="dot" data-target="5"></div>
+        <div class="dot" data-target="6"></div>
+        <div class="dot" data-target="7"></div>
+        <div class="dot" data-target="8"></div>
+        <div class="dot" data-target="9"></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="credits">
+        <span>📘 Mini app de apoyo para talleres de padres con hijos que presentan TDAH.</span>
+        <span>👨‍⚕️ Desarrollado por: <strong>Lic. Gonzalo Buendia - Psicólogo</strong> y <strong>Blanquita - Co terapeuta</strong>.</span>
+      </div>
+      <span>📱 Versión web adaptable para celulares (Android &amp; iOS).</span>
+    </footer>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const currentLabel = document.getElementById("currentLabel");
+    const progressFill = document.getElementById("progressFill");
+    const totalSlides = slides.length;
+    const container = document.getElementById("slidesContainer");
+    let currentIndex = 1;
+
+    function updateProgress() {
+      currentLabel.textContent = currentIndex;
+      const percent = (currentIndex - 1) / (totalSlides - 1 || 1) * 100;
+      progressFill.style.width = percent + "%";
+    }
+
+    function showSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+      currentIndex = index;
+
+      slides.forEach(slide => {
+        slide.classList.toggle("active", Number(slide.dataset.index) === currentIndex);
+      });
+
+      dots.forEach(dot => {
+        dot.classList.toggle("active", Number(dot.dataset.target) === currentIndex);
+      });
+
+      updateProgress();
+    }
+
+    prevBtn.addEventListener("click", () => {
+      showSlide(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      showSlide(currentIndex + 1);
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        const target = Number(dot.dataset.target);
+        showSlide(target);
+      });
+    });
+
+    // Gesto de swipe para móvil
+    let startX = null;
+
+    container.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+    });
+
+    container.addEventListener("touchend", (e) => {
+      if (startX === null) return;
+      const endX = e.changedTouches[0].clientX;
+      const diff = endX - startX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) {
+          showSlide(currentIndex + 1);
+        } else {
+          showSlide(currentIndex - 1);
+        }
+      }
+      startX = null;
+    });
+
+    // Inicializar
+    updateProgress();
+  </script>
+</body>
+</html>
